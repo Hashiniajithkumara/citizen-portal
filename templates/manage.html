@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Admin - Manage Services</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <style>
+    body {
+      font-family: Inter, Arial, sans-serif;
+      margin: 0;
+      padding: 20px;
+      background: #f4f7fa;
+    }
+    h1 { text-align:center; }
+    #serviceForm {
+      background: #fff;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      margin-bottom: 30px;
+      max-width: 600px;
+      margin-left:auto;
+      margin-right:auto;
+    }
+    #serviceForm input, #serviceForm textarea {
+      display: block;
+      width: 100%;
+      padding: 8px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    #serviceForm button {
+      padding: 10px 20px;
+      border-radius: 6px;
+      border: none;
+      background: #0b3b8c;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    #serviceForm button:hover {
+      background: #2563eb;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    table th, table td {
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+      text-align: left;
+    }
+    table th {
+      background: #0b3b8c;
+      color: white;
+    }
+    table tr:hover { background: #eef9ff; }
+    .btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      margin-right: 4px;
+      font-size: 14px;
+    }
+    .btn-edit { background: #07541b; color: white; }
+    .btn-delete { background: #8b2020; color: white; }
+  </style>
+</head>
+<body>
+
+  <h1>Manage Services</h1>
+
+  <!-- Service Create / Update Form -->
+  <div id="serviceForm">
+    <h2 id="formTitle">Add New Service</h2>
+    <input type="text" id="serviceId" placeholder="Service ID (auto for new)" readonly />
+    <input type="text" id="serviceNameEn" placeholder="Service Name (English)" />
+    <input type="text" id="serviceNameSi" placeholder="Service Name (Sinhala)" />
+    <input type="text" id="serviceNameTa" placeholder="Service Name (Tamil)" />
+    <textarea id="serviceSubservices" placeholder='Subservices JSON (e.g. [{"name":{"en":"Sub1"}}])'></textarea>
+    <button id="saveService">Save Service</button>
+  </div>
+
+  <!-- Existing Services Table -->
+  <table id="servicesTable">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Name (EN)</th>
+        <th>Name (SI)</th>
+        <th>Name (TA)</th>
+        <th>Subservices</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script src="/static/manage.js"></script>
+</body>
+</html>
